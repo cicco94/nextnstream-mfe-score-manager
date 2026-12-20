@@ -144,3 +144,4 @@ nextnstream-mfe-score-manager/
     ├── bootstrap.ts / app/app.*   used ONLY in standalone mode
     └── app/score-manager.routes.ts   the routes exposed to the shell (SCORE_MANAGER_ROUTES)
 ```
+
