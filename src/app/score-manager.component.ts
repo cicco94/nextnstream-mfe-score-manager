@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { NnsGridComponent } from '@cicco94/nextnstream-ui';
 import { LeaderboardComponent } from './leaderboard/leaderboard.component';
 import { SubmitScoreComponent } from './submit-score/submit-score.component';
 import { SCORE_API_BASE_URL } from './score.service';
@@ -7,22 +8,17 @@ import { warmUpBackend } from './warm-up';
 /** Main page of the score-manager product. */
 @Component({
   selector: 'sm-score-manager',
-  imports: [LeaderboardComponent, SubmitScoreComponent],
+  imports: [LeaderboardComponent, SubmitScoreComponent, NnsGridComponent],
   template: `
     <h1>🏆 Score Manager</h1>
-    <div class="grid">
+    <nns-grid class="grid" min="320px">
       <sm-leaderboard />
       <sm-submit-score />
-    </div>
+    </nns-grid>
   `,
   styles: `
     h1 { margin-top: 0; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-      gap: 16px;
-      align-items: start;
-    }
+    .grid { align-items: start; }
   `,
 })
 export class ScoreManagerComponent {

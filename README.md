@@ -31,6 +31,8 @@ nextnstream-shell ──reads──▶ nextnstream-registry (registry.json)
 ## Requirements
 
 - Node.js 24 LTS (or ^22.22.3)
+- Access to GitHub Packages for the shared design library `@cicco94/nextnstream-ui`, once per computer:
+  see [Installing from GitHub Packages](https://github.com/cicco94/nextnstream-ui#installing-from-github-packages)
 - Firebase CLI, only to deploy: `npm install -g firebase-tools` then `firebase login`
 
 ## First time
@@ -38,6 +40,17 @@ nextnstream-shell ──reads──▶ nextnstream-registry (registry.json)
 ```bash
 npm install
 ```
+
+## Shared design
+
+Colours, fonts, cards, labels, buttons and grids come from the shared library
+[`@cicco94/nextnstream-ui`](https://github.com/cicco94/nextnstream-ui) (a normal npm dependency, with its own version):
+
+- `angular.json` loads `node_modules/@cicco94/nextnstream-ui/styles/base.css` (design tokens + base page styles)
+- components use `<nns-card>`, `[nnsEyebrow]`, `[nnsButton]`, `<nns-grid>`, and `var(--nns-...)` in their CSS
+- Native Federation shares the library: inside the shell it is downloaded once for all the micro-frontends
+
+To move to a new version: `npm install @cicco94/nextnstream-ui@latest`, then test, PR and deploy as usual.
 
 ## Daily work
 
@@ -53,6 +66,10 @@ npm run build    # production build in dist/score-manager/browser (with remoteEn
 2. In the `nextnstream-shell` repository, `public/registry.local.json` already points to
    `http://localhost:<port>/remoteEntry.json` for every micro-frontend.
 3. Start the shell (`npm start` there) and open http://localhost:4200/score-manager.
+
+To start the shell and every micro-frontend at once (one window each), see
+[Run the whole platform locally](https://github.com/cicco94/nextnstream-shell#run-the-whole-platform-locally)
+in the shell's README; to try an unpublished version of the design library, see the section right after it.
 
 ## Deploy (Firebase Hosting)
 
@@ -127,3 +144,4 @@ nextnstream-mfe-score-manager/
     ├── bootstrap.ts / app/app.*   used ONLY in standalone mode
     └── app/score-manager.routes.ts   the routes exposed to the shell (SCORE_MANAGER_ROUTES)
 ```
+

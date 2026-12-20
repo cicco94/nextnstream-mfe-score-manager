@@ -1,4 +1,4 @@
-<section class="card">
+<section nnsCard class="card">
   <h2>Leaderboard</h2>
 
   <form [formGroup]="form" (ngSubmit)="search()">
@@ -10,7 +10,7 @@
       Username
       <input type="text" formControlName="username" placeholder="cicco94" />
     </label>
-    <button type="submit" [disabled]="loading()">{{ loading() ? 'Loading…' : 'Show' }}</button>
+    <button type="submit" nnsButton [disabled]="loading()">{{ loading() ? 'Loading…' : 'Show' }}</button>
   </form>
 
   @if (error(); as message) {
