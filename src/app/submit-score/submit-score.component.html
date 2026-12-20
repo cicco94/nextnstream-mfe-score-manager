@@ -1,4 +1,4 @@
-<section class="card">
+<section nnsCard class="card">
   <h2>Submit a score</h2>
 
   <form [formGroup]="form" (ngSubmit)="submit()">
@@ -14,7 +14,7 @@
       Score
       <input type="number" formControlName="score" />
     </label>
-    <button type="submit" [disabled]="saving()">{{ saving() ? 'Saving…' : 'Submit' }}</button>
+    <button type="submit" nnsButton [disabled]="saving()">{{ saving() ? 'Saving…' : 'Submit' }}</button>
   </form>
 
   @if (savedId(); as id) {

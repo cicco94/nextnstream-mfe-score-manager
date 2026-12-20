@@ -1,11 +1,13 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { NnsButtonComponent, NnsCardComponent } from '@cicco94/nextnstream-ui';
 import { Score } from '../score.model';
 import { ScoreService, toErrorMessage } from '../score.service';
 
 @Component({
   selector: 'sm-leaderboard',
-  imports: [ReactiveFormsModule],
+  // card and button styles come from the shared design library
+  imports: [ReactiveFormsModule, NnsCardComponent, NnsButtonComponent],
   templateUrl: './leaderboard.component.html',
   styleUrl: './leaderboard.component.css',
 })
