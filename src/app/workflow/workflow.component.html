@@ -1,0 +1,21 @@
+<section nnsCard class="card">
+  <h2>Daily scores email</h2>
+  <p class="intro">
+    An n8n workflow that emails the top 10 scores of each game every day at 09:00. It reads the scores of
+    games 1 to 10 from the Score Manager API, builds a leaderboard for each one and sends them all in a single email.
+  </p>
+
+  <div class="body">
+    <img
+      [src]="imageUrl"
+      width="731"
+      height="715"
+      loading="lazy"
+      alt="n8n workflow: Every Day at 09:00, Game IDs, One Item per Game, Get Top Scores, Format Leaderboard, Combine All Games, Send Scores Email"
+    />
+    <details open>
+      <summary>Workflow JSON</summary>
+      <pre tabindex="0" aria-label="Workflow JSON"><code>{{ json }}</code></pre>
+    </details>
+  </div>
+</section>
