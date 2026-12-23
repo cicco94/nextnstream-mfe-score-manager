@@ -1,0 +1,47 @@
+<section nnsCard class="card">
+  <header>
+    <h2>Ask the agent</h2>
+    @if (messages().length) {
+      <button type="button" class="link" (click)="reset()" [disabled]="sending()">New chat</button>
+    }
+  </header>
+
+  <div class="body">
+    <sm-robot class="robot" [thinking]="sending()" />
+    <div class="chat">
+      <div class="log" #log aria-live="polite">
+        @for (m of messages(); track $index) {
+          @if (m.html !== undefined) {
+            <div class="msg agent md" [innerHTML]="m.html"></div>
+          } @else {
+            <p class="msg user">{{ m.text }}</p>
+          }
+        } @empty {
+          <p class="empty">Ask something about the leaderboards, e.g. “Who is first in game 1?”</p>
+        }
+        @if (sending()) {
+          <p class="msg agent typing">…</p>
+        }
+      </div>
+
+      @if (error(); as message) {
+        <p class="error">{{ message }}</p>
+      }
+
+      <form (ngSubmit)="send()">
+        <textarea
+          name="message"
+          rows="2"
+          placeholder="Type a message (Enter to send, Shift+Enter for a new line)"
+          [maxlength]="maxLength"
+          [ngModel]="draft()"
+          (ngModelChange)="draft.set($event)"
+          (keydown)="onKeydown($event)"
+        ></textarea>
+        <button type="submit" nnsButton [disabled]="sending() || !draft().trim()">
+          {{ sending() ? 'Sending…' : 'Send' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

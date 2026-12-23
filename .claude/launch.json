@@ -1,0 +1,33 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "score-manager",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "start"
+      ],
+      "port": 4201
+    },
+    {
+      "name": "shell",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "../nextnstream-shell",
+        "start"
+      ],
+      "port": 4200
+    },
+    {
+      "name": "cv",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "../nextnstream-mfe-cv",
+        "start"
+      ],
+      "port": 4204
+    }
+  ]
+}

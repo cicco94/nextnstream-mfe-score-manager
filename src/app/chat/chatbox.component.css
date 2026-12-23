@@ -1,0 +1,43 @@
+/* look of the card and of the button: @cicco94/nextnstream-ui; here only what is specific to the chat */
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+h2 { margin: 0; font-size: 18px; }
+.link { background: none; border: none; padding: 0; color: var(--nns-muted); font: inherit; font-size: 13px; cursor: pointer; text-decoration: underline; }
+.link:disabled { cursor: default; opacity: 0.5; }
+
+/* robot on the left, conversation on the right */
+.body { display: flex; gap: 24px; align-items: center; }
+.robot { flex: 0 0 180px; }
+.chat { flex: 1; min-width: 0; }
+
+.log {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 320px;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid #f3f4f6;
+  border-radius: 8px;
+}
+.msg { margin: 0; max-width: 85%; padding: 8px 12px; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.user { align-self: flex-end; background: var(--nns-primary-soft); }
+.msg.agent { align-self: flex-start; background: #f3f4f6; }
+/* rendered markdown comes from [innerHTML]: ::ng-deep is needed, the scoped styles don't reach it */
+.md { white-space: normal; }
+.md ::ng-deep p, .md ::ng-deep ul, .md ::ng-deep ol { margin: 0 0 8px; }
+.md ::ng-deep > :last-child { margin-bottom: 0; }
+.md ::ng-deep ul, .md ::ng-deep ol { padding-left: 20px; }
+.md ::ng-deep code { font-size: 0.9em; padding: 1px 4px; border-radius: 4px; background: #e5e7eb; }
+.typing { color: var(--nns-muted); }
+.empty { margin: auto; text-align: center; color: var(--nns-muted); }
+.error { color: var(--nns-danger); }
+
+form { display: flex; gap: 8px; align-items: flex-end; margin-top: 12px; }
+textarea { flex: 1; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; resize: vertical; min-height: 40px; }
+
+@media (max-width: 600px) {
+  .body { flex-direction: column; align-items: stretch; gap: 8px; }
+  .robot { flex: none; width: 110px; align-self: center; }
+  .chat { width: 100%; }
+  .log { height: 260px; }
+}
