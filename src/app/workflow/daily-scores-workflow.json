@@ -1,0 +1,247 @@
+{
+  "name": "Daily Top 10 Scores Email",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "dc5434c7-36d8-4f2c-b066-bf2a5d8b6b4c",
+      "name": "Every Day at 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        -368
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "game-ids",
+              "name": "gameId",
+              "value": "={{ [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "babbbf91-e554-4fab-8946-dfa48321cbd5",
+      "name": "Game IDs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        0,
+        -176
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "gameId",
+        "options": {}
+      },
+      "id": "1665d668-baac-4ebc-8651-ceef5c794b6a",
+      "name": "One Item per Game",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        -176
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://score-manager-791045478622.europe-west1.run.app/scores",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "gameId",
+              "value": "={{ $json.gameId }}"
+            },
+            {
+              "name": "username",
+              "value": "n8n-daily-report"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 1500
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "73019c13-d5b6-449f-9a78-acacc79a58d3",
+      "name": "Get Top Scores",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        496,
+        -176
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "section",
+              "name": "section",
+              "type": "string",
+              "value": "=<h3 style=\"margin:24px 0 8px\">Game {{ $('One Item per Game').item.json.gameId }}</h3>{{ !Array.isArray($json.body) ? '<p style=\"color:#b00020\">Scores could not be loaded today.</p>' : $json.body.length === 0 ? '<p style=\"color:#777\">No scores yet.</p>' : '<table cellpadding=\"6\" style=\"border-collapse:collapse;min-width:320px\"><tr style=\"background:#6d28d9;color:#fff\"><th align=\"left\">#</th><th align=\"left\">Player</th><th align=\"right\">Score</th></tr>' + $json.body.slice(0, 10).map((s, i) => '<tr style=\"border-bottom:1px solid #ddd\"><td>' + (i + 1) + '</td><td>' + String(s.username).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</td><td align=\"right\">' + Number(s.score).toLocaleString('en-US') + '</td></tr>').join('') + '</table>' }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4dc389a3-f4b4-451c-99ba-e78bb8f58cae",
+      "name": "Format Leaderboard",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        112,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "section",
+              "renameField": true,
+              "outputFieldName": "sections"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "169efbe9-bc23-46fe-8562-2bf3b5d945b0",
+      "name": "Combine All Games",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        352,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "you@example.com",
+        "subject": "=Top 10 scores - {{ $now.toFormat('d LLLL yyyy') }}",
+        "message": "=<div style=\"font-family:Arial,sans-serif;color:#222\"><h2>Daily top 10 scores</h2>{{ $json.sections.join('') }}<p style=\"margin-top:24px\"><a href=\"https://nextnstream.web.app/score-manager\">Open Score Manager</a></p></div>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "cc3e6602-8f58-4c61-85f7-03937d1a4e9c",
+      "name": "Send Scores Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        224,
+        208
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Every Day at 09:00": {
+      "main": [
+        [
+          {
+            "node": "Game IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Game IDs": {
+      "main": [
+        [
+          {
+            "node": "One Item per Game",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One Item per Game": {
+      "main": [
+        [
+          {
+            "node": "Get Top Scores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Top Scores": {
+      "main": [
+        [
+          {
+            "node": "Format Leaderboard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Leaderboard": {
+      "main": [
+        [
+          {
+            "node": "Combine All Games",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine All Games": {
+      "main": [
+        [
+          {
+            "node": "Send Scores Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timezone": "Europe/Berlin",
+    "availableInMCP": true
+  },
+  "nodeGroups": [],
+  "tags": []
+}
